@@ -14,17 +14,13 @@ app.get("/", (req, res) => { res.json({ status: "ok", stack: "RNP" }); });
 app.get("/health", (req, res) => { res.json({ status: "ok", stack: "RNP" }); });
 
 app.get("/usuarios", async (req, res) => {
-  const users = await prisma.user.findMany({ orderBy: { createdAt: "desc" } });
-  res.json(users);
+  const users = await prisma.user.findMany({ orderBy: { createdAt: "desc" } }); res.json(users);
 });
 
 app.post("/usuarios", async (req, res) => {
   const { name, email } = req.body;
-  if (!name || !email) {
-    return res.status(400).json({ error: "name e email obrigatorios" });
-  }
-  const user = await prisma.user.create({ data: { name, email } });
-  res.status(201).json(user);
+  if (!name || !email) { return res.status(400).json({ error: "name e email obrigatorios" }); }
+  const user = await prisma.user.create({ data: { name, email } }); res.status(201).json(user);
 });
 
 app.put("/usuarios/:id", async (req, res) => {
@@ -34,8 +30,7 @@ app.put("/usuarios/:id", async (req, res) => {
 });
 
 app.delete("/usuarios/:id", async (req, res) => {
-  await prisma.user.delete({ where: { id: req.params.id } });
-  res.json({ ok: true });
+  await prisma.user.delete({ where: { id: req.params.id } }); res.json({ ok: true });
 });
 
 const PORT = process.env.PORT || 3333;

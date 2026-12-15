@@ -17,7 +17,7 @@ export default function App() {
       const res = await fetch(`${API}/usuarios`);
       const data = await res.json();
       setUsers(Array.isArray(data) ? data : []);
-      setStatus("Conectado ao back-end");
+      setStatus("Conectado ao Back End");
     } catch { setStatus("Back End Offline");
     } finally { setLoading(false); }
   }
@@ -35,15 +35,15 @@ export default function App() {
         body: JSON.stringify({ name, email }),
       });
       if (!res.ok) throw new Error();
-      setName(""); setEmail(""); setStatus("Usuário criado com sucesso");
+      setName(""); setEmail(""); setStatus("Usuário criado com Sucesso");
       load();
-    } catch { setStatus("Erro ao criar usuário"); }
+    } catch { setStatus("Erro ao criar Usuário"); }
   }
 
   async function removeUser(id) {
-    if (!confirm("Deletar este usuário?")) return;
+    if (!confirm("Deletar este Usuário?")) return;
     await fetch(`${API}/usuarios/${id}`, { method: "DELETE" });
-    setStatus("Usuário deletado");
+    setStatus("Usuário Deletado");
     load();
   }
 
@@ -52,8 +52,8 @@ export default function App() {
       <header className="topbar glass">
         <div>
           <p className="eyebrow">RNP • React • Node • Prisma</p>
-          <h1>RNP Starter</h1>
-          <p className="subtitle">Template Full Stack — sem gambiarra</p>
+          <h1>Starter - RNP</h1>
+          <p className="subtitle">Template Full Stack - RNP</p>
         </div>
         <div className="top-actions">
           <span className="pill">{status}</span>
@@ -63,23 +63,52 @@ export default function App() {
         </div>
       </header>
       <section className="kpis">
-        <div className="kpi glass"><span>Total de usuários</span><strong>{users.length}</strong><small>em tempo real</small></div>
-        <div className="kpi glass"><span>Front-end</span><strong>5173</strong><small>React + Vite</small></div>
-        <div className="kpi glass"><span>Back-end</span><strong>3333</strong><small>Node + Prisma</small></div>
-        <div className="kpi glass accent"><span>Stack</span><strong>RNP</strong><small>React • Node • Prisma</small></div>
+        <div className="kpi glass">
+          <span>Total de Usuários:</span>
+          <strong>{users.length}</strong>
+          <small>em tempo real</small>
+        </div>
+        <div className="kpi glass">
+          <span>Front End:</span>
+          <strong>5173</strong>
+          <small>React + Vite</small>
+        </div>
+        <div className="kpi glass">
+          <span>Back End:</span>
+          <strong>3333</strong>
+          <small>Node + Prisma</small>
+        </div>
+        <div className="kpi glass accent">
+          <span>Stack</span>
+          <strong>RNP</strong>
+          <small>React • Node • Prisma</small>
+        </div>
       </section>
       <section className="grid">
         <form className="card glass" onSubmit={createUser}>
           <h2>➕ Cadastrar Usuário</h2>
-          <label>Nome<input value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex: Dominique Gonçalves" /></label>
-          <label>E-mail<input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Ex: domis@exemplo.com" type="email" /></label>
+          <label>Nome
+            <input value={name} onChange={(e) => 
+              setName(e.target.value)} placeholder="Ex: Dominique Gonçalves" />
+          </label>
+          <label>E-mail<input value={email} onChange={(e) => 
+            setEmail(e.target.value)} placeholder="Ex: domis@exemplo.com" type="email" />
+          </label>
           <button className="btn primary" type="submit">Cadastrar</button>
-          <p className="hint">POST /usuarios → back-end Node + Prisma</p>
+          <p className="hint">POST /usuarios → Back End Node + Prisma</p>
         </form>
         <div className="card glass">
-          <div className="card-head"><h2>📋 Usuários</h2><button className="btn ghost" onClick={load}>{loading ? "Carregando..." : "↻ Atualizar"}</button></div>
+          <div className="card-head">
+            <h2>📋 Usuários</h2>
+            <button className="btn ghost" 
+              onClick={load}>{loading ? "Carregando..." : "↻ Atualizar"}
+            </button>
+          </div>
           {users.length === 0 ? (
-            <div className="empty"><p>Nenhum usuário ainda.</p><small>Cadastre o primeiro ao lado.</small></div>
+            <div className="empty">
+              <p>Nenhum Usuário ainda.</p>
+              <small>Cadastre o primeiro ao lado.</small>
+            </div>
           ) : (
             <ul className="list">
               {users.map((u) => (

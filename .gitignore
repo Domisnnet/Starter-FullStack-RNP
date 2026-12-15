@@ -1,0 +1,32 @@
+# Dependencies - vale para back-end/ e front-end/ tambem
+node_modules/
+**/node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.eslintcache
+
+# Production
+dist/
+**/dist/
+
+# Environment variables
+.env
+.env.local
+.env.*
+
+# Prisma
+/prisma/migrations
+/node_modules/@prisma/client
+
+# Firebase - NUNCA commitar cache e config local
+.firebase/
+.firebaserc
+
+# Banco local
+*.db
+*.sqlite
+*.sqlite3
